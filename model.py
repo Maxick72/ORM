@@ -3,7 +3,7 @@ from sqlalchemy.orm import declarative_base, relationship, sessionmaker
 
 Base = declarative_base()
 
-class Publisher (Base):
+class publisher (Base):
     __tablename__  = 'publisher'
     id = sq.Column(sq.Integer, primary_key=True)
     name=sq.Column(sq.String(length=40), unique=True)
@@ -14,7 +14,7 @@ class book (Base):
     title = sq.Column(sq.String(length=40))
     id_publisher = sq.Column(sq.Integer, sq.ForeignKey("Publisher.id"), nullable=False)
 
-    publisher = relationship(Publisher, backref="book")
+    publisher = relationship(publisher, backref="book")
 
 class stock (Base):
     __tablename__ = 'stock'
@@ -30,7 +30,7 @@ class shop (Base):
     id = sq.Column (sq.Integer, primary_key=True)
     name = sq.Column (sq.String(length=100) , unique=True)
 
-class sale (Base)
+class sale (Base):
     __tablename__ = 'sale'
     id = sq.Column (sq.Integer)
     price = sq.Column(sq.Float)
@@ -38,4 +38,8 @@ class sale (Base)
     id_stock = sq.Column(sq.Integer, sq.ForeignKey("stock.id"), nullable=False)
 
     stock = relationship(stock, backref='sale')
+
+def create_tables(engine):
+    Base.metadata.create_all(engine)
+
 
