@@ -12,7 +12,7 @@ class Book (Base):
     __tablename__ = 'book'
     id = sq.Column(sq.Integer, primary_key=True )
     title = sq.Column(sq.String(length=40))
-    id_publisher = sq.Column(sq.Integer, sq.ForeignKey("Publisher.id"), nullable=False)
+    id_publisher = sq.Column(sq.Integer, sq.ForeignKey("publisher.id"), nullable=False)
 
     publisher = relationship(Publisher, backref="book")
 
@@ -21,6 +21,7 @@ class Stock (Base):
     id = sq.Column (sq.Integer, primary_key=True)
     id_book = sq.Column (sq.Integer, sq.ForeignKey("book.id"), nullable=False)
     id_shop = sq.Column(sq.Integer, sq.ForeignKey("shop.id"), nullable=False)
+    count = sq.Column(sq.Integer)
 
     book = relationship(Book, backref = "stock")
     shop = relationship("Shop", backref = "stock")
@@ -36,10 +37,12 @@ class Sale (Base):
     price = sq.Column(sq.Float)
     date_sale = sq.Column(sq.Date)
     id_stock = sq.Column(sq.Integer, sq.ForeignKey("stock.id"), nullable=False)
+    count = sq.Column(sq.Integer)
 
     stock = relationship(Stock, backref='sale')
 
 def create_tables(engine):
+    Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
 
 
