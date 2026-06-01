@@ -32,7 +32,7 @@ class Shop (Base):
 
 class Sale (Base):
     __tablename__ = 'sale'
-    id = sq.Column (sq.Integer)
+    id = sq.Column (sq.Integer, primary_key=True)
     price = sq.Column(sq.Float)
     date_sale = sq.Column(sq.Date)
     id_stock = sq.Column(sq.Integer, sq.ForeignKey("stock.id"), nullable=False)
