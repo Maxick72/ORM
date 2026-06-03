@@ -25,14 +25,21 @@ for record in data:
     session.add(model(id = record.get('pk'), **record.get('fields')))
 session.commit()
 
-# publisher_query = input ('Введите фамилию автора: ')
-q = session.query(Publisher).join(Book).all()
-print(type(q))
-for p in q:
-    print (p.id, p.name)
-    for b in p.book:
-        print("\t", b.id, b.title)
+publisher_query = input ('Введите наименование издательства: ')
 
+q = session.query(
+    Book.title,
+    Shop.name,
+    Sale.price,
+    Sale.date_sale
+).select_from(Shop).\
+    join(Stock).\
+    join(Book).\
+    join(Publisher).\
+    join(Sale).\
+    filter(Publisher.name == publisher_query).all()
+for title, shop_name, price, date in q:
+    print(f"{title: <20} | {shop_name: <10} | {price: <5} | {date.strftime('%d-%m-%Y')}")
 
 
 
